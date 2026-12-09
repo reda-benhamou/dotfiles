@@ -1,0 +1,22 @@
+# Backup files
+*.bak
+*.bak-*
+*.backup
+*.swp
+*~
+
+# Sensitive files
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.*
+
+# Cache and temporary files
+.cache/
+*.log
+__pycache__/
+
+# Local configuration
+.local/
