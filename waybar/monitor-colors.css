@@ -1,0 +1,83 @@
+/* ========================================
+   DYNAMIC MULTI-MONITOR COLORS
+   ======================================== */
+
+@import "colors/eDP-1.css";
+@import "colors/DP-1.css";
+/* Laptop - eDP-1 */
+
+window#waybar.eDP-1 {
+  color: @edp-color7;
+}
+
+window#waybar.eDP-1 #clock,
+window#waybar.eDP-1 #pulseaudio,
+window#waybar.eDP-1 #battery,
+window#waybar.eDP-1 #bluetooth,
+window#waybar.eDP-1 #network,
+window#waybar.eDP-1 #cpu,
+window#waybar.eDP-1 #memory,
+window#waybar.eDP-1 #language,
+window#waybar.eDP-1 #media,
+window#waybar.eDP-1 #custom-media-animation,
+window#waybar.eDP-1 #custom-media-now-playing,
+window#waybar.eDP-1 #custom-media-time,
+window#waybar.eDP-1 #custom-notification,
+window#waybar.eDP-1 #custom-power,
+window#waybar.eDP-1 #workspaces button:not(.urgent) {
+  color: @edp-color7;
+}
+
+window#waybar.eDP-1 #workspaces button.active:not(.urgent) {
+  background: @edp-color7;
+  color: @edp-bg;
+}
+
+window#waybar.eDP-1 #pulseaudio-slider highlight {
+  background: @edp-color7;
+}
+
+window#waybar.eDP-1 #custom-notification:hover,
+window#waybar.eDP-1 #custom-power:hover {
+  background: @edp-color7;
+  color: @edp-bg;
+}
+
+/* External monitor - DP-1 */
+
+window#waybar.DP-1 {
+  color: @dp-color7;
+}
+
+window#waybar.DP-1 #clock,
+window#waybar.DP-1 #pulseaudio,
+window#waybar.DP-1 #battery,
+window#waybar.DP-1 #bluetooth,
+window#waybar.DP-1 #network,
+window#waybar.DP-1 #cpu,
+window#waybar.DP-1 #memory,
+window#waybar.DP-1 #language,
+window#waybar.DP-1 #media,
+window#waybar.DP-1 #custom-media-animation,
+window#waybar.DP-1 #custom-media-now-playing,
+window#waybar.DP-1 #custom-media-time,
+window#waybar.DP-1 #custom-notification,
+window#waybar.DP-1 #custom-power,
+window#waybar.DP-1 #workspaces button:not(.urgent) {
+  color: @dp-color7;
+}
+
+window#waybar.DP-1 #workspaces button.active:not(.urgent) {
+  background: @dp-color7;
+  color: @dp-bg;
+}
+
+window#waybar.DP-1 #pulseaudio-slider highlight {
+  background: @dp-color7;
+}
+
+window#waybar.DP-1 #custom-notification:hover,
+window#waybar.DP-1 #custom-power:hover {
+  background: @dp-color7;
+  color: @dp-bg;
+}

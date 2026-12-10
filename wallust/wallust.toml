@@ -1,0 +1,8 @@
+# Wallpaper-based colour generation
+
+backend = "fastresize"
+color_space = "salience"
+palette = "saliencedark"
+
+[templates]
+waybar = { template = 'waybar-colors.css', target = '~/.config/waybar/colors.css' }
