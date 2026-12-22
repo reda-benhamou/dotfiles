@@ -51,13 +51,20 @@ This configuration is a work in progress, especially my Waybar setup.
 
 ## Wallpaper & Dynamic Colours
 
-- Wallpaper selection through Rofi
-- Separate wallpapers for each monitor
+- Searchable Rofi wallpaper gallery with image previews
+- Automatic formatting of wallpaper names
+- Separate wallpapers for each monitor using Hyprpaper
 - Automatic colour generation with Wallust
 - Independent Waybar colour palettes for each monitor
 - Wallpaper-adaptive icons and indicators
 - Automatic Waybar reload when changing wallpapers
 - Persistent wallpaper selection
+
+**Keybinding:** `SUPER + W`
+
+### Wallpaper Picker
+
+![Wallpaper Picker](screenshots/wallpaper-picker.png)
 
 ## Animated Login Screen
 
@@ -100,7 +107,7 @@ Background media files are not included.
 
 1. Back up your existing configuration files.
 2. Copy the required configuration files into `~/.config/`.
-3. Copy the Rofi theme into `~/.local/share/rofi/themes/`.
+3. Copy the base Rofi theme into `~/.local/share/rofi/themes/` and `wallpaper.rasi` into `~/.config/rofi/`.
 4. Copy `.zshrc` into your home directory if you want to use my shell configuration.
 5. Import `monitor-colors.css` at the top of your existing Waybar stylesheet.
 6. Adjust the monitor names and wallpaper paths for your system.
