@@ -1,0 +1,39 @@
+window {
+    width: 960px;
+    border-radius: 12px;
+}
+
+inputbar {
+    children: [entry];
+    padding: 12px;
+}
+
+entry {
+    enabled: true;
+    placeholder: "Search wallpapers...";
+}
+
+listview {
+    columns: 3;
+    lines: 3;
+    flow: horizontal;
+    spacing: 10px;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    children: [element-icon, element-text];
+    padding: 8px;
+    border-radius: 8px;
+    spacing: 8px;
+}
+
+element-icon {
+    size: 180px;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}
