@@ -52,6 +52,7 @@ echo "$img" > "$state/$mon"
 # Update dynamic colors
 if "$HOME/.config/waybar/update-colors.sh" "$mon" "$img"; then
     pkill -SIGUSR2 -x waybar
+    hyprctl reload
 else
     echo "Failed to update monitor colours" >&2
 fi

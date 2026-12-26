@@ -59,6 +59,8 @@ This configuration is a work in progress, especially my Waybar setup.
 - Wallpaper-adaptive icons and indicators
 - Automatic Waybar reload when changing wallpapers
 - Persistent wallpaper selection
+- Independent wallpaper-adaptive Hyprland border gradients for each monitor
+- Automatic Hyprland reload when changing wallpapers
 
 **Keybinding:** `SUPER + W`
 
@@ -123,7 +125,6 @@ Background media files are not included.
 
 ## Planned Improvements
 
-- Dynamic Hyprland window border colours
 - Wallpaper-adaptive Neovim theme
 - Dynamic Zsh and Starship colours
 - Further Waybar customisations
