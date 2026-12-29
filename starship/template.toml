@@ -1,0 +1,31 @@
+# Reda's Dynamic Wallust Starship
+
+add_newline = false
+palette = "wallust"
+
+format = """
+[ ](bold accent) [~](bold secondary) [.................................................................................................](dimmed muted)
+$username$directory$git_branch$git_status$character"""
+
+[directory]
+style = "bold accent"
+format = "[$path]($style) "
+truncation_length = 3
+truncate_to_repo = true
+
+[character]
+success_symbol = "[❯](bold accent) "
+error_symbol = "[✗](bold red) "
+
+[git_branch]
+symbol = " "
+style = "bold secondary"
+format = "on [$symbol$branch]($style) "
+
+[git_status]
+style = "bold secondary"
+
+[palettes.wallust]
+accent = "__ACCENT__"
+secondary = "__SECONDARY__"
+muted = "__MUTED__"
