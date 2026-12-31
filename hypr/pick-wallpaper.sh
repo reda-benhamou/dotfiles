@@ -7,11 +7,23 @@ theme="$HOME/.config/rofi/wallpaper.rasi"
 
 mkdir -p "$state"
 
-# Select monitor
-mon=$(printf 'eDP-1\nDP-1\n' |
-  rofi -dmenu -no-custom -p "Monitor") || exit 0
+# Detect connected monitors dynamically
+mapfile -t monitors < <(
+  hyprctl monitors -j | jq -r '.[].name'
+  )
 
-[ -z "$mon" ] && exit 0
+# Exit if no monitors were detected
+((${#monitors[@]})) || exit 1
+
+# Select monitor
+if ((${#monitors[@]} == 1)); then
+  mon="${monitors[0]}"
+else
+  mon=$(printf '%s\n' "${monitors[@]}" |
+    rofi -dmenu -no-custom -p "monitor") || exit 0
+fi
+
+[[ -n "$mon" ]] || exit 0
 
 # Collect wallpapers
 mapfile -d '' -t images < <(
@@ -60,13 +72,36 @@ else
   echo "Failed to update monitor colours" >&2
 fi
 
-# Save wallpapers for next reboot
+# Generate Hyprpaper configuration dynamically
+tmp=$(mktemp "${conf}.XXXXXX") || exit 1
+trap 'rm -f "$tmp"' EXIT
+
 {
   echo "splash = false"
 
-  for m in eDP-1 DP-1; do
-    [ -f "$state/$m" ] || continue
-    printf '\nwallpaper {\n    monitor = %s\n    path = %s\n    fit_mode = cover\n}\n' \
-      "$m" "$(cat "$state/$m")"
-    done
-  } > "$conf"
+  for file in "$state"/*; do
+    # Skip invalid state files
+    [[ -f "$file" ]] || continue
+
+    # Extract monitor name
+    m="${file##*/}"
+
+    # Validate monitor name
+    [[ "$m" =~ ^[a-zA-Z0-9_-]+$ ]] || continue
+
+    # Read saved wallpaper
+    wallpaper=$(cat "$file")
+
+    # Skip missing wallpaper files
+    [[ -f "$wallpaper" ]] || continue
+
+    printf '\nwallpaper {\n'
+    printf '    monitor = %s\n' "$m"
+    printf '    path = %s\n' "$wallpaper"
+    printf '    fit_mode = cover\n'
+    printf '}\n'
+  done
+} > "$tmp" || exit 1
+
+# Replace configuration safely
+mv "$tmp" "$conf" || exit 1

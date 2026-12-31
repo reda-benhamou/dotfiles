@@ -13,13 +13,8 @@ local function blend(first, second, amount)
 end
 
 -- Monitor configuration
-local monitors = {
-	["eDP-1"] = "edp",
-	["DP-1"] = "dp",
-}
-
 local window_address = nil
-local last_monitor = "eDP-1"
+local last_monitor = nil
 
 -- Read JSON data from Hyprland
 local function hyprctl(command)
@@ -66,7 +61,7 @@ local function get_monitor()
 	for _, client in ipairs(clients) do
 		if client.address == window_address then
 			for _, display in ipairs(displays) do
-				if display.id == client.monitor and monitors[display.name] then
+				if display.id == client.monitor and display.name then
 					last_monitor = display.name
 					return last_monitor
 				end
@@ -80,7 +75,10 @@ end
 -- Read the correct Wallust palette
 local function get_colors()
 	local monitor = get_monitor()
-	local prefix = monitors[monitor]
+
+	if not monitor or not monitor:match("^[%w_%-]+$") then
+		return nil
+	end
 
 	local path = vim.fn.expand("~/.config/waybar/colors/" .. monitor .. ".css")
 
@@ -94,7 +92,7 @@ local function get_colors()
 
 	local colors = {}
 
-	local pattern = prefix .. "%-([%w]+)%s+(#%x%x%x%x%x%x)"
+	local pattern = "@define%-color%s+[%w_]+%-([%w]+)%s+(#%x%x%x%x%x%x)"
 
 	for name, hex in css:gmatch(pattern) do
 		colors[name] = hex
@@ -513,7 +511,7 @@ vim.api.nvim_create_autocmd({
 
 -- Manual monitor detection for testing
 vim.api.nvim_create_user_command("WallustMonitor", function()
-	print("Current monitor: " .. get_monitor())
+	print("Current monitor: " .. (get_monitor() or "Unknown"))
 end, { force = true })
 
 -- Dashboard appearance

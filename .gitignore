@@ -24,10 +24,11 @@ __pycache__/
 # Numbered backups
 *.bak[0-9]*
 
-# Generated palettes
+# Automatically generated Waybar colours
 waybar/colors/
 waybar/colors.css
+waybar/monitor-colors.css
 
-# Raw screen recordings
-*.mkv
-*.mp4
+# Machine-specific wallpaper configuration
+hypr/wallpaper-state/
+hypr/hyprpaper.conf

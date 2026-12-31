@@ -1,5 +1,5 @@
-from pathlib import Path
 import re
+from pathlib import Path
 
 # Directories
 home = Path.home()
@@ -9,12 +9,6 @@ template_path = home / ".config/starship/template.toml"
 output_dir = home / ".cache/starship-wallust"
 
 output_dir.mkdir(parents=True, exist_ok=True)
-
-# Monitor configuration
-monitors = {
-    "eDP-1": "edp",
-    "DP-1": "dp",
-}
 
 
 # Blend two hexadecimal colors
@@ -34,19 +28,19 @@ def blend(first, second, amount):
 # Read Starship template
 template = template_path.read_text()
 
-# Generate a theme for each monitor
-for monitor, prefix in monitors.items():
-    css_path = palette_dir / f"{monitor}.css"
+# Automatically discover monitor palettes
+for css_path in sorted(palette_dir.glob("*.css")):
+    monitor = css_path.stem
 
-    if not css_path.exists():
-        print(f"Missing palette: {monitor}")
+    if not css_path.is_file():
         continue
 
     css = css_path.read_text()
 
+    # Extract colours independently of monitor prefix
     colors = dict(
         re.findall(
-            rf"{prefix}-(\w+)\s+(#[0-9a-fA-F]{{6}})",
+            r"@define-color\s+\w+-(\w+)\s+(#[0-9a-fA-F]{6});",
             css,
         )
     )

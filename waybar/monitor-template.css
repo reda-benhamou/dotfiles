@@ -1,0 +1,36 @@
+window#waybar.__MONITOR__ {
+  color: @__PREFIX__-color7;
+}
+
+window#waybar.__MONITOR__ #clock,
+window#waybar.__MONITOR__ #pulseaudio,
+window#waybar.__MONITOR__ #battery,
+window#waybar.__MONITOR__ #bluetooth,
+window#waybar.__MONITOR__ #network,
+window#waybar.__MONITOR__ #cpu,
+window#waybar.__MONITOR__ #memory,
+window#waybar.__MONITOR__ #language,
+window#waybar.__MONITOR__ #media,
+window#waybar.__MONITOR__ #custom-media-animation,
+window#waybar.__MONITOR__ #custom-media-now-playing,
+window#waybar.__MONITOR__ #custom-media-time,
+window#waybar.__MONITOR__ #custom-notification,
+window#waybar.__MONITOR__ #custom-power,
+window#waybar.__MONITOR__ #workspaces button:not(.urgent) {
+  color: @__PREFIX__-color7;
+}
+
+window#waybar.__MONITOR__ #workspaces button.active:not(.urgent) {
+  background: @__PREFIX__-color7;
+  color: @__PREFIX__-bg;
+}
+
+window#waybar.__MONITOR__ #pulseaudio-slider highlight {
+  background: @__PREFIX__-color7;
+}
+
+window#waybar.__MONITOR__ #custom-notification:hover,
+window#waybar.__MONITOR__ #custom-power:hover {
+  background: @__PREFIX__-color7;
+  color: @__PREFIX__-bg;
+}

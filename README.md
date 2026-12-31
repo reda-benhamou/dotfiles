@@ -1,14 +1,8 @@
 # Arch Linux Dotfiles
 
-My personal Arch Linux development environment built around Hyprland.
+I use Hyprland on Arch Linux with a different wallpaper and colour palette on each display. Press **Super + W** to pick a wallpaper. The picker detects active monitors and goes straight to the gallery when only one is connected.
 
-This project explores Linux customisation and automation using
-Lua, Python, Bash and Zsh, with a focus on dynamic per-monitor
-theming.
-
-Each monitor has its own wallpaper and colour palette. Moving a
-terminal or Neovim window between monitors automatically updates
-its theme.
+Move a terminal between displays and the Starship prompt changes colour while you type. Neovim follows the window too, including the dashboard, file tree and status bar.
 
 ## Live Demo
 
@@ -34,59 +28,19 @@ its theme.
 | Login Screen Theme      | SilentSDDM      |
 | Display Manager         | SDDM            |
 
-## Screenshots
-
-### Warm Theme
-
-![Warm Theme](screenshots/desktop-warm.png)
-
-### Cool Theme
-
-![Cool Theme](screenshots/desktop-cool.png)
-
-### Green Theme
-
-![Green Theme](screenshots/desktop-green.png)
-
-## Waybar Customisations
-
-- Transparent background
-- Dynamic colour scheme
-- Keyboard layout indicator (EN, DE, AR)
-- SwayNC notification integration
-- Wlogout power menu
-- Custom hover effects
-- Zen Browser calendar integration
-- Custom module arrangement
-
-## Wallpaper & Dynamic Colours
-
-- Searchable Rofi wallpaper gallery with image previews
-- Automatic formatting of wallpaper names
-- Separate wallpapers for each monitor using Hyprpaper
-- Automatic colour generation with Wallust
-- Independent Waybar colour palettes for each monitor
-- Wallpaper-adaptive icons and indicators
-- Automatic Waybar reload when changing wallpapers
-- Persistent wallpaper selection
-- Independent wallpaper-adaptive Hyprland border gradients for each monitor
-- Automatic Hyprland reload when changing wallpapers
-
-**Keybinding:** `SUPER + W`
-
-### Wallpaper Picker
-
-![Wallpaper Picker](screenshots/wallpaper-picker.png)
-
 ## Dynamic Per-Monitor Theming
 
-Each monitor maintains an independent colour palette generated
-from its wallpaper using Wallust.
+![Two displays with independent Waybar and Neovim colours](screenshots/per-monitor.png)
 
-Applications automatically adapt their appearance when moved
-between monitors, without requiring a restart.
+### How it works
 
-![Per-Monitor Theming](screenshots/per-monitor.png)
+1. Bash queries Hyprland for active outputs. Rofi shows a searchable gallery with wallpaper previews.
+2. Hyprpaper applies the selected image. The picker saves its path under the output name and rebuilds `hyprpaper.conf` from all saved assignments, including disconnected outputs whose images still exist.
+3. Wallust extracts colours. A shell script writes a separate CSS palette for each output.
+4. Two Python scripts scan the saved palettes. One generates Waybar rules from a shared CSS template. The other generates a Starship theme for each output.
+5. The picker reloads Waybar and Hyprland. Lua reads the palettes to set focused window border gradients and Neovim colours.
+
+![Rofi wallpaper gallery](screenshots/wallpaper-picker.png)
 
 ### Neovim
 
@@ -121,25 +75,45 @@ refreshes the prompt when the terminal changes monitors.
 - Git branch and status integration
 - Preserves partially typed commands during theme changes
 
-### How It Works
-
-1. Select a wallpaper through Rofi.
-2. Hyprpaper applies it to the selected monitor.
-3. Wallust generates a colour palette.
-4. Python generates monitor-specific Starship configurations.
-5. Waybar and Hyprland reload their colours.
-6. Neovim and Zsh detect monitor changes and apply the
-   corresponding palette.
-
 ### Implementation
 
-| File                                              | Purpose                                   |
-| ------------------------------------------------- | ----------------------------------------- |
-| [pick-wallpaper.sh](hypr/pick-wallpaper.sh)       | Wallpaper selection and theme updates     |
-| [wallust.lua](nvim/lua/wallust.lua)               | Dynamic Neovim theming                    |
-| [generate-colors.py](starship/generate-colors.py) | Starship theme generation                 |
-| [template.toml](starship/template.toml)           | Starship configuration template           |
-| [wallust.zsh](zsh/wallust.zsh)                    | Monitor detection and live prompt updates |
+| File | Role |
+| --- | --- |
+| [pick-wallpaper.sh](hypr/pick-wallpaper.sh) | Detect outputs, apply wallpapers and save assignments |
+| [monitor-borders.lua](hypr/monitor-borders.lua) | Build gradient border rules from saved palettes |
+| [update-colors.sh](waybar/update-colors.sh) | Run Wallust and write per-output CSS |
+| [generate-monitors.py](waybar/generate-monitors.py) | Generate CSS imports and output selectors |
+| [monitor-template.css](waybar/monitor-template.css) | Define module colours, workspace states and hover effects |
+| [style.css](waybar/style.css) | Set the shared Waybar layout and import generated rules |
+| [wallust.lua](nvim/lua/wallust.lua) | Match the terminal window to its output and theme Neovim |
+| [generate-colors.py](starship/generate-colors.py) | Generate Starship configurations |
+| [template.toml](starship/template.toml) | Define the prompt layout and colour placeholders |
+| [wallust.zsh](zsh/wallust.zsh) | Listen for Hyprland events and refresh the prompt |
+
+## Screenshots
+
+### Warm Theme
+
+![Warm Theme](screenshots/desktop-warm.png)
+
+### Cool Theme
+
+![Cool Theme](screenshots/desktop-cool.png)
+
+### Green Theme
+
+![Green Theme](screenshots/desktop-green.png)
+
+## Waybar Customisations
+
+- Transparent background
+- Dynamic colour scheme
+- Keyboard layout indicator (EN, DE, AR)
+- SwayNC notification integration
+- Wlogout power menu
+- Custom hover effects
+- Zen Browser calendar integration
+- Custom module arrangement
 
 ## Animated Login Screen
 
@@ -166,140 +140,90 @@ Background media files are not included.
 
 ## Configuration & Installation
 
+These are my personal dotfiles. Back up your configuration before merging files. Run the commands from the repository root in an existing Hyprland session.
+
 ### Requirements
 
-- Arch Linux
-- Hyprland
-- Hyprpaper
-- Hyprlock
-- Waybar
-- Wallust
-- Rofi
-- Bash
-- Nerd Fonts
-- Python 3
-- Neovim
-- Zsh
-- Oh My Zsh
-- Starship
-- jq
-- zsh-autosuggestions
-- zsh-syntax-highlighting
+- **Desktop** — Arch Linux, Hyprland with Lua configuration, Hyprpaper, Waybar, Wallust, Rofi and a Nerd Font
+- **Scripts** — Bash, Python 3, jq and GNU core utilities
+- **Editor and shell** — Neovim, Starship, Zsh, Oh My Zsh, zsh-autosuggestions and zsh-syntax-highlighting
+- **Optional** — Hyprlock and the desktop integrations shown above
 
-### Installation
+### 1. Prepare the desktop
 
-Back up your existing configuration files before making changes.
+Keep your existing Waybar module configuration. Review [hyprland.lua](hypr/hyprland.lua) for the picker binding, Hyprpaper startup and border rules. Adapt display positions, resolutions and scaling to your hardware. The colour scripts discover monitor names automatically.
 
-#### 1. Desktop Configuration
+Merge the [Wallust configuration](wallust/) into `~/.config/wallust/`. Check that its Waybar template writes `~/.config/waybar/colors.css` with the `wp-` prefix. Install the base Rofi theme under `~/.local/share/rofi/themes/` and copy `wallpaper.rasi` into `~/.config/rofi/`. Place images in `~/Pictures/wallpapers/`.
 
-- Copy the required Hyprland, Waybar and Wallust files into `~/.config/`.
-- Copy the base Rofi theme into `~/.local/share/rofi/themes/`.
-- Copy `wallpaper.rasi` into `~/.config/rofi/`.
-- Import `monitor-colors.css` at the top of your Waybar stylesheet.
-- Adjust monitor names and wallpaper paths for your system.
-
-#### 2. Neovim Integration
-
-Copy the dynamic theme module from the repository root:
+### 2. Install the picker and generators
 
 ```bash
-mkdir -p ~/.config/nvim/lua
+mkdir -p ~/.config/{hypr,waybar,starship,zsh,nvim/lua}
+install -m 755 hypr/pick-wallpaper.sh ~/.config/hypr/
+install -m 755 waybar/update-colors.sh ~/.config/waybar/
+cp hypr/monitor-borders.lua ~/.config/hypr/
+cp waybar/generate-monitors.py waybar/monitor-template.css ~/.config/waybar/
+cp starship/generate-colors.py starship/template.toml ~/.config/starship/
+cp zsh/wallust.zsh ~/.config/zsh/
 cp nvim/lua/wallust.lua ~/.config/nvim/lua/
 ```
 
-Add the following line at the end of `~/.config/nvim/init.lua`:
+### 3. Generate palettes before loading the stylesheet
+
+Start Hyprpaper if it is not already running. Run the picker once for each connected output. After the first run, check that Hyprpaper is using the selected image.
+
+```bash
+~/.config/hypr/pick-wallpaper.sh
+hyprctl hyprpaper listactive
+```
+
+The picker creates local files that are excluded from Git. Verify both CSS imports exist before installing the stylesheet.
+
+```bash
+test -s ~/.config/waybar/colors.css &&
+  test -s ~/.config/waybar/monitor-colors.css &&
+  cp waybar/style.css ~/.config/waybar/style.css
+```
+
+Start Waybar or reload the running bar with `pkill -SIGUSR2 -x waybar`. Use **Super + W** to assign a wallpaper when you connect a new display.
+
+### 4. Enable Neovim and Zsh
+
+Add this after your plugin and colour scheme setup in `~/.config/nvim/init.lua`.
 
 ```lua
 require("wallust")
 ```
 
-Verify monitor detection inside Neovim:
-
-```vim
-:WallustMonitor
-```
-
-The theme also supports Alpha, NvimTree, Bufferline,
-Lualine and Telescope.
-
-#### 3. Starship & Zsh Integration
-
-Copy the theme generator, template and Zsh integration:
-
-```bash
-mkdir -p ~/.config/starship ~/.config/zsh
-
-cp starship/generate-colors.py ~/.config/starship/
-cp starship/template.toml ~/.config/starship/
-cp zsh/wallust.zsh ~/.config/zsh/
-```
-
-Use the provided `.zshrc` or integrate the following into your
-existing configuration in place of your Starship initialisation:
+Use the provided [.zshrc](.zshrc) or replace your existing Starship initialisation with the following line. Load autosuggestions before it and syntax highlighting last.
 
 ```zsh
 source "$HOME/.config/zsh/wallust.zsh"
 ```
 
-Load zsh-syntax-highlighting last.
+Open a new terminal. Move it between monitors with a partially typed command to check that the prompt changes colour without losing your input. In Neovim, run `:WallustMonitor` to check the detected output.
 
-#### 4. Generate Colour Palettes
-
-Use `SUPER + W` to select a wallpaper for each monitor.
-
-Starship themes are automatically generated from the Wallust
-colour palettes whenever a wallpaper is applied through the picker.
-
-To regenerate them manually:
+### 5. Inspect or rebuild local themes
 
 ```bash
+hyprctl monitors -j | jq -r '.[].name'
+hyprctl configerrors
+python ~/.config/waybar/generate-monitors.py
 python ~/.config/starship/generate-colors.py
 ```
 
-Generated themes are stored in:
+The generators read `~/.config/waybar/colors/*.css` and write `~/.config/waybar/monitor-colors.css` and `~/.cache/starship-wallust/*.toml`. Saved palettes can include disconnected outputs.
 
-```text
-~/.cache/starship-wallust/
-```
+### Testing and limitations
 
-Restart your shell to activate the configuration:
+I tested the picker with one and two displays, switched themes between `eDP-1` and `DP-1`, and checked wallpaper restoration after reconnecting the external display. The picker keeps saved assignments in `~/.config/hypr/wallpaper-state/`. Restoration after a full reboot and installation on other machines still need testing.
 
-```bash
-exec zsh
-```
-
-#### 5. Monitor Configuration
-
-The current setup uses the following monitor names:
-
-| Monitor          | Identifier |
-| ---------------- | ---------- |
-| Laptop display   | `eDP-1`    |
-| External display | `DP-1`     |
-
-Check your monitor names with:
-
-```bash
-hyprctl monitors
-```
-
-Update the monitor mappings in the Lua, Python and wallpaper
-scripts, along with the corresponding Waybar and Wallust
-configuration, if your identifiers differ.
-
-### Notes
-
-- The multi-monitor setup is currently configured for `eDP-1` and `DP-1`.
-- An existing Waybar configuration is required.
-- Some third-party configurations are not included because redistribution permission has not been established.
-- This project is still under development.
-- Installation on other systems has not yet been tested.
+Some third-party configurations are omitted because redistribution permission has not been established.
 
 ## Planned Improvements
 
 - Further Waybar customisations
 - Improved colour contrast and readability
-- Automatic monitor configuration detection
 - Installation and backup script
 - Additional application integrations
 
